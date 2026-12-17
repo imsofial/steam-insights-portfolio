@@ -1,0 +1,6 @@
+data_raw/
+games_prepared_*.csv
+model_results.csv
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store

@@ -1,0 +1,992 @@
+{
+  "generatedAt": "2026-12-17",
+  "source": "crainbramp/steam-dataset-2025-multi-modal-gaming-analytics",
+  "overview": {
+    "applications": 239657,
+    "reviewed": 117311,
+    "reviews": 1048148,
+    "eligible20": 12948,
+    "undated": 36907,
+    "reviewedWithThreePlatforms": 117311
+  },
+  "reviewBuckets": [
+    {
+      "label": "Без отзывов",
+      "n": 122346
+    },
+    {
+      "label": "1–4",
+      "n": 77444
+    },
+    {
+      "label": "5–19",
+      "n": 26919
+    },
+    {
+      "label": "20–99",
+      "n": 10559
+    },
+    {
+      "label": "100+",
+      "n": 2389
+    }
+  ],
+  "release": [
+    {
+      "year": 2014,
+      "n": 2687
+    },
+    {
+      "year": 2015,
+      "n": 4568
+    },
+    {
+      "year": 2016,
+      "n": 8660
+    },
+    {
+      "year": 2017,
+      "n": 11275
+    },
+    {
+      "year": 2018,
+      "n": 13102
+    },
+    {
+      "year": 2019,
+      "n": 12742
+    },
+    {
+      "year": 2020,
+      "n": 15725
+    },
+    {
+      "year": 2021,
+      "n": 20081
+    },
+    {
+      "year": 2022,
+      "n": 21103
+    },
+    {
+      "year": 2023,
+      "n": 24567
+    },
+    {
+      "year": 2024,
+      "n": 33780
+    },
+    {
+      "year": 2025,
+      "n": 30446
+    }
+  ],
+  "model": {
+    "train": 88155,
+    "test": 28671,
+    "excluded": 485,
+    "scores": [
+      {
+        "name": "Gradient Boosting",
+        "mae": 0.29074,
+        "r2": 0.04045
+      },
+      {
+        "name": "Linear Regression",
+        "mae": 0.29104,
+        "r2": 0.02866
+      },
+      {
+        "name": "Mean baseline",
+        "mae": 0.3028,
+        "r2": -0.00311
+      },
+      {
+        "name": "Random Forest",
+        "mae": 0.30053,
+        "r2": -0.0776
+      }
+    ]
+  },
+  "explore": {
+    "all_20": {
+      "n": 12876,
+      "genres": [
+        {
+          "label": "Indie",
+          "n": 8074,
+          "median": 0.8158
+        },
+        {
+          "label": "Action",
+          "n": 5676,
+          "median": 0.8
+        },
+        {
+          "label": "Adventure",
+          "n": 5088,
+          "median": 0.8095
+        },
+        {
+          "label": "Casual",
+          "n": 3934,
+          "median": 0.8261
+        },
+        {
+          "label": "Simulation",
+          "n": 3627,
+          "median": 0.77
+        },
+        {
+          "label": "RPG",
+          "n": 2799,
+          "median": 0.7857
+        },
+        {
+          "label": "Strategy",
+          "n": 2729,
+          "median": 0.775
+        },
+        {
+          "label": "Early Access",
+          "n": 1216,
+          "median": 0.76
+        },
+        {
+          "label": "Sports",
+          "n": 610,
+          "median": 0.7704
+        },
+        {
+          "label": "Free To Play",
+          "n": 497,
+          "median": 0.7736
+        },
+        {
+          "label": "Racing",
+          "n": 445,
+          "median": 0.78
+        },
+        {
+          "label": "Massively Multiplayer",
+          "n": 388,
+          "median": 0.68
+        }
+      ],
+      "categories": [
+        {
+          "label": "Single-player",
+          "n": 12023,
+          "median": 0.8095
+        },
+        {
+          "label": "Family Sharing",
+          "n": 11487,
+          "median": 0.8095
+        },
+        {
+          "label": "Steam Achievements",
+          "n": 8349,
+          "median": 0.8214
+        },
+        {
+          "label": "Steam Cloud",
+          "n": 5523,
+          "median": 0.8409
+        },
+        {
+          "label": "Full controller support",
+          "n": 4315,
+          "median": 0.84
+        },
+        {
+          "label": "Multi-player",
+          "n": 3709,
+          "median": 0.7778
+        },
+        {
+          "label": "Steam Trading Cards",
+          "n": 3469,
+          "median": 0.8158
+        },
+        {
+          "label": "Co-op",
+          "n": 2256,
+          "median": 0.78
+        },
+        {
+          "label": "Partial Controller Support",
+          "n": 2025,
+          "median": 0.8
+        },
+        {
+          "label": "PvP",
+          "n": 1817,
+          "median": 0.7797
+        },
+        {
+          "label": "Downloadable Content",
+          "n": 1813,
+          "median": 0.7917
+        },
+        {
+          "label": "Online PvP",
+          "n": 1665,
+          "median": 0.77
+        }
+      ],
+      "prices": [
+        {
+          "label": "до $4.99",
+          "n": 4270,
+          "median": 0.8
+        },
+        {
+          "label": "$5–9.99",
+          "n": 2753,
+          "median": 0.81
+        },
+        {
+          "label": "$10–19.99",
+          "n": 2798,
+          "median": 0.82
+        },
+        {
+          "label": "$20–39.99",
+          "n": 1282,
+          "median": 0.8121
+        },
+        {
+          "label": "$40+",
+          "n": 305,
+          "median": 0.74
+        }
+      ]
+    },
+    "all_100": {
+      "n": 2367,
+      "genres": [
+        {
+          "label": "Indie",
+          "n": 1285,
+          "median": 0.85
+        },
+        {
+          "label": "Action",
+          "n": 1224,
+          "median": 0.81
+        },
+        {
+          "label": "Adventure",
+          "n": 1011,
+          "median": 0.84
+        },
+        {
+          "label": "Simulation",
+          "n": 673,
+          "median": 0.81
+        },
+        {
+          "label": "RPG",
+          "n": 619,
+          "median": 0.8
+        },
+        {
+          "label": "Casual",
+          "n": 521,
+          "median": 0.87
+        },
+        {
+          "label": "Strategy",
+          "n": 493,
+          "median": 0.8
+        },
+        {
+          "label": "Early Access",
+          "n": 259,
+          "median": 0.79
+        },
+        {
+          "label": "Sports",
+          "n": 125,
+          "median": 0.78
+        },
+        {
+          "label": "Free To Play",
+          "n": 122,
+          "median": 0.79
+        },
+        {
+          "label": "Massively Multiplayer",
+          "n": 116,
+          "median": 0.69
+        },
+        {
+          "label": "Racing",
+          "n": 78,
+          "median": 0.775
+        }
+      ],
+      "categories": [
+        {
+          "label": "Single-player",
+          "n": 2172,
+          "median": 0.84
+        },
+        {
+          "label": "Family Sharing",
+          "n": 2057,
+          "median": 0.84
+        },
+        {
+          "label": "Steam Achievements",
+          "n": 1717,
+          "median": 0.83
+        },
+        {
+          "label": "Steam Cloud",
+          "n": 1298,
+          "median": 0.865
+        },
+        {
+          "label": "Full controller support",
+          "n": 1013,
+          "median": 0.85
+        },
+        {
+          "label": "Multi-player",
+          "n": 913,
+          "median": 0.77
+        },
+        {
+          "label": "Steam Trading Cards",
+          "n": 896,
+          "median": 0.83
+        },
+        {
+          "label": "Co-op",
+          "n": 614,
+          "median": 0.78
+        },
+        {
+          "label": "Online Co-op",
+          "n": 491,
+          "median": 0.76
+        },
+        {
+          "label": "PvP",
+          "n": 477,
+          "median": 0.76
+        },
+        {
+          "label": "Online PvP",
+          "n": 469,
+          "median": 0.75
+        },
+        {
+          "label": "Partial Controller Support",
+          "n": 430,
+          "median": 0.8
+        }
+      ],
+      "prices": [
+        {
+          "label": "до $4.99",
+          "n": 381,
+          "median": 0.83
+        },
+        {
+          "label": "$5–9.99",
+          "n": 384,
+          "median": 0.82
+        },
+        {
+          "label": "$10–19.99",
+          "n": 611,
+          "median": 0.86
+        },
+        {
+          "label": "$20–39.99",
+          "n": 449,
+          "median": 0.85
+        },
+        {
+          "label": "$40+",
+          "n": 138,
+          "median": 0.72
+        }
+      ]
+    },
+    "recent_20": {
+      "n": 4325,
+      "genres": [
+        {
+          "label": "Indie",
+          "n": 2828,
+          "median": 0.83
+        },
+        {
+          "label": "Action",
+          "n": 1899,
+          "median": 0.8136
+        },
+        {
+          "label": "Adventure",
+          "n": 1836,
+          "median": 0.8158
+        },
+        {
+          "label": "Casual",
+          "n": 1544,
+          "median": 0.85
+        },
+        {
+          "label": "Simulation",
+          "n": 1255,
+          "median": 0.7727
+        },
+        {
+          "label": "RPG",
+          "n": 971,
+          "median": 0.7838
+        },
+        {
+          "label": "Strategy",
+          "n": 925,
+          "median": 0.7885
+        },
+        {
+          "label": "Early Access",
+          "n": 422,
+          "median": 0.7633
+        },
+        {
+          "label": "Sports",
+          "n": 201,
+          "median": 0.81
+        },
+        {
+          "label": "Racing",
+          "n": 147,
+          "median": 0.7937
+        },
+        {
+          "label": "Free To Play",
+          "n": 124,
+          "median": 0.8048
+        },
+        {
+          "label": "Massively Multiplayer",
+          "n": 119,
+          "median": 0.7333
+        }
+      ],
+      "categories": [
+        {
+          "label": "Single-player",
+          "n": 4078,
+          "median": 0.8205
+        },
+        {
+          "label": "Family Sharing",
+          "n": 3926,
+          "median": 0.8222
+        },
+        {
+          "label": "Steam Achievements",
+          "n": 2862,
+          "median": 0.8387
+        },
+        {
+          "label": "Steam Cloud",
+          "n": 1750,
+          "median": 0.8492
+        },
+        {
+          "label": "Full controller support",
+          "n": 1498,
+          "median": 0.8503
+        },
+        {
+          "label": "Multi-player",
+          "n": 1147,
+          "median": 0.7937
+        },
+        {
+          "label": "Steam Trading Cards",
+          "n": 822,
+          "median": 0.8557
+        },
+        {
+          "label": "Co-op",
+          "n": 792,
+          "median": 0.7909
+        },
+        {
+          "label": "PvP",
+          "n": 687,
+          "median": 0.7917
+        },
+        {
+          "label": "Partial Controller Support",
+          "n": 632,
+          "median": 0.8261
+        },
+        {
+          "label": "Online Co-op",
+          "n": 620,
+          "median": 0.7735
+        },
+        {
+          "label": "Online PvP",
+          "n": 602,
+          "median": 0.7838
+        }
+      ],
+      "prices": [
+        {
+          "label": "до $4.99",
+          "n": 1563,
+          "median": 0.8333
+        },
+        {
+          "label": "$5–9.99",
+          "n": 870,
+          "median": 0.8293
+        },
+        {
+          "label": "$10–19.99",
+          "n": 924,
+          "median": 0.8182
+        },
+        {
+          "label": "$20–39.99",
+          "n": 516,
+          "median": 0.8037
+        },
+        {
+          "label": "$40+",
+          "n": 136,
+          "median": 0.75
+        }
+      ]
+    },
+    "recent_100": {
+      "n": 617,
+      "genres": [
+        {
+          "label": "Action",
+          "n": 345,
+          "median": 0.8
+        },
+        {
+          "label": "Indie",
+          "n": 316,
+          "median": 0.85
+        },
+        {
+          "label": "Adventure",
+          "n": 282,
+          "median": 0.85
+        },
+        {
+          "label": "Simulation",
+          "n": 175,
+          "median": 0.82
+        },
+        {
+          "label": "RPG",
+          "n": 172,
+          "median": 0.79
+        },
+        {
+          "label": "Casual",
+          "n": 136,
+          "median": 0.87
+        },
+        {
+          "label": "Strategy",
+          "n": 135,
+          "median": 0.79
+        },
+        {
+          "label": "Early Access",
+          "n": 59,
+          "median": 0.79
+        }
+      ],
+      "categories": [
+        {
+          "label": "Single-player",
+          "n": 563,
+          "median": 0.83
+        },
+        {
+          "label": "Family Sharing",
+          "n": 525,
+          "median": 0.85
+        },
+        {
+          "label": "Steam Achievements",
+          "n": 467,
+          "median": 0.83
+        },
+        {
+          "label": "Steam Cloud",
+          "n": 350,
+          "median": 0.86
+        },
+        {
+          "label": "Full controller support",
+          "n": 310,
+          "median": 0.85
+        },
+        {
+          "label": "Multi-player",
+          "n": 263,
+          "median": 0.75
+        },
+        {
+          "label": "Steam Trading Cards",
+          "n": 225,
+          "median": 0.85
+        },
+        {
+          "label": "Co-op",
+          "n": 190,
+          "median": 0.76
+        },
+        {
+          "label": "Online Co-op",
+          "n": 167,
+          "median": 0.74
+        },
+        {
+          "label": "PvP",
+          "n": 164,
+          "median": 0.715
+        },
+        {
+          "label": "Online PvP",
+          "n": 161,
+          "median": 0.71
+        },
+        {
+          "label": "Partial Controller Support",
+          "n": 121,
+          "median": 0.78
+        }
+      ],
+      "prices": [
+        {
+          "label": "до $4.99",
+          "n": 78,
+          "median": 0.84
+        },
+        {
+          "label": "$5–9.99",
+          "n": 95,
+          "median": 0.83
+        },
+        {
+          "label": "$10–19.99",
+          "n": 153,
+          "median": 0.85
+        },
+        {
+          "label": "$20–39.99",
+          "n": 151,
+          "median": 0.82
+        },
+        {
+          "label": "$40+",
+          "n": 60,
+          "median": 0.715
+        }
+      ]
+    },
+    "new_20": {
+      "n": 2284,
+      "genres": [
+        {
+          "label": "Indie",
+          "n": 1444,
+          "median": 0.8846
+        },
+        {
+          "label": "Adventure",
+          "n": 1031,
+          "median": 0.8696
+        },
+        {
+          "label": "Action",
+          "n": 992,
+          "median": 0.8476
+        },
+        {
+          "label": "Simulation",
+          "n": 750,
+          "median": 0.8492
+        },
+        {
+          "label": "Casual",
+          "n": 743,
+          "median": 0.8936
+        },
+        {
+          "label": "RPG",
+          "n": 677,
+          "median": 0.8462
+        },
+        {
+          "label": "Strategy",
+          "n": 517,
+          "median": 0.85
+        },
+        {
+          "label": "Early Access",
+          "n": 399,
+          "median": 0.8571
+        },
+        {
+          "label": "Sports",
+          "n": 106,
+          "median": 0.86
+        },
+        {
+          "label": "Racing",
+          "n": 62,
+          "median": 0.8889
+        },
+        {
+          "label": "Massively Multiplayer",
+          "n": 53,
+          "median": 0.6296
+        }
+      ],
+      "categories": [
+        {
+          "label": "Family Sharing",
+          "n": 2187,
+          "median": 0.87
+        },
+        {
+          "label": "Single-player",
+          "n": 2178,
+          "median": 0.8696
+        },
+        {
+          "label": "Steam Achievements",
+          "n": 1670,
+          "median": 0.8609
+        },
+        {
+          "label": "Steam Cloud",
+          "n": 1379,
+          "median": 0.8696
+        },
+        {
+          "label": "Full controller support",
+          "n": 954,
+          "median": 0.87
+        },
+        {
+          "label": "Multi-player",
+          "n": 585,
+          "median": 0.7857
+        },
+        {
+          "label": "Co-op",
+          "n": 475,
+          "median": 0.78
+        },
+        {
+          "label": "Online Co-op",
+          "n": 426,
+          "median": 0.7696
+        },
+        {
+          "label": "Custom Volume Controls",
+          "n": 403,
+          "median": 0.875
+        },
+        {
+          "label": "Steam Trading Cards",
+          "n": 352,
+          "median": 0.847
+        },
+        {
+          "label": "Playable without Timed Input",
+          "n": 335,
+          "median": 0.875
+        },
+        {
+          "label": "Partial Controller Support",
+          "n": 299,
+          "median": 0.8214
+        }
+      ],
+      "prices": [
+        {
+          "label": "до $4.99",
+          "n": 469,
+          "median": 0.9091
+        },
+        {
+          "label": "$5–9.99",
+          "n": 509,
+          "median": 0.8621
+        },
+        {
+          "label": "$10–19.99",
+          "n": 682,
+          "median": 0.87
+        },
+        {
+          "label": "$20–39.99",
+          "n": 396,
+          "median": 0.8323
+        },
+        {
+          "label": "$40+",
+          "n": 97,
+          "median": 0.72
+        }
+      ]
+    },
+    "new_100": {
+      "n": 671,
+      "genres": [
+        {
+          "label": "Indie",
+          "n": 384,
+          "median": 0.89
+        },
+        {
+          "label": "Adventure",
+          "n": 309,
+          "median": 0.87
+        },
+        {
+          "label": "Action",
+          "n": 293,
+          "median": 0.84
+        },
+        {
+          "label": "Simulation",
+          "n": 227,
+          "median": 0.87
+        },
+        {
+          "label": "RPG",
+          "n": 211,
+          "median": 0.86
+        },
+        {
+          "label": "Casual",
+          "n": 191,
+          "median": 0.89
+        },
+        {
+          "label": "Strategy",
+          "n": 156,
+          "median": 0.87
+        },
+        {
+          "label": "Early Access",
+          "n": 130,
+          "median": 0.86
+        }
+      ],
+      "categories": [
+        {
+          "label": "Family Sharing",
+          "n": 641,
+          "median": 0.87
+        },
+        {
+          "label": "Single-player",
+          "n": 637,
+          "median": 0.87
+        },
+        {
+          "label": "Steam Achievements",
+          "n": 499,
+          "median": 0.86
+        },
+        {
+          "label": "Steam Cloud",
+          "n": 450,
+          "median": 0.87
+        },
+        {
+          "label": "Full controller support",
+          "n": 311,
+          "median": 0.87
+        },
+        {
+          "label": "Multi-player",
+          "n": 199,
+          "median": 0.77
+        },
+        {
+          "label": "Co-op",
+          "n": 166,
+          "median": 0.78
+        },
+        {
+          "label": "Online Co-op",
+          "n": 156,
+          "median": 0.76
+        },
+        {
+          "label": "Custom Volume Controls",
+          "n": 154,
+          "median": 0.86
+        },
+        {
+          "label": "Steam Trading Cards",
+          "n": 129,
+          "median": 0.85
+        },
+        {
+          "label": "Playable without Timed Input",
+          "n": 126,
+          "median": 0.87
+        },
+        {
+          "label": "Stereo Sound",
+          "n": 110,
+          "median": 0.83
+        }
+      ],
+      "prices": [
+        {
+          "label": "до $4.99",
+          "n": 74,
+          "median": 0.91
+        },
+        {
+          "label": "$5–9.99",
+          "n": 102,
+          "median": 0.87
+        },
+        {
+          "label": "$10–19.99",
+          "n": 209,
+          "median": 0.89
+        },
+        {
+          "label": "$20–39.99",
+          "n": 181,
+          "median": 0.86
+        },
+        {
+          "label": "$40+",
+          "n": 57,
+          "median": 0.68
+        }
+      ]
+    }
+  }
+}

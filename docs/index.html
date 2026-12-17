@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="Интерактивный кейс Софьи Горюновой: анализ приложений Steam, отзывов и качества прогнозирования.">
+  <title>Steam Signals — исследование данных Steam</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./data/dashboard.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="wordmark" href="#top" aria-label="Steam Signals — наверх"><span class="brand-symbol" aria-hidden="true">◒</span> STEAM<span>SIGNALS</span><span class="brand-dot">.</span></a>
+      <nav class="main-nav" aria-label="Разделы сайта">
+        <a href="#landscape">Данные</a>
+        <a href="#explore">Срезы</a>
+        <a href="#model">Модель</a>
+        <a href="#method">Метод</a>
+      </nav>
+      <a class="nav-source" href="https://www.kaggle.com/datasets/crainbramp/steam-dataset-2025-multi-modal-gaming-analytics" target="_blank" rel="noopener noreferrer">Источник данных <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-mark"></span> DATA MINING CASE STUDY <span class="eyebrow-divider">/</span> STEAM 2025</div>
+        <h1 id="hero-title">Много игр.<br><em>Мало очевидных</em><br>ответов.</h1>
+        <p class="hero-lead">Исследование приложений Steam: как связаны жанры, цены и отзывы — и насколько точно можно предсказать долю положительных оценок.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#landscape">Смотреть исследование <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="#model">К результатам модели <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-byline"><span class="byline-rule"></span> СОФЬЯ ГОРЮНОВА <span class="byline-separator">·</span> ИССЛЕДОВАТЕЛЬСКИЙ ПРОЕКТ</div>
+      </div>
+      <div class="hero-visual" aria-label="Краткое резюме исследования">
+        <div class="visual-top"><span>ИССЛЕДОВАНИЕ / 01</span><span class="visual-flower">✳</span></div>
+        <div class="visual-mid">
+          <span class="visual-kicker">МАСШТАБ НАБОРА ДАННЫХ</span>
+          <div class="visual-big" id="heroTotal">239 657<span>↑</span></div>
+          <span class="visual-caption">приложений в выборке</span>
+        </div>
+        <div class="visual-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="visual-bottom"><span>ОТ ПЕРВИЧНЫХ ДАННЫХ<br>ДО ПРОВЕРКИ МОДЕЛИ</span><span>DATA / INSIGHT<br>2025 EDITION</span></div>
+      </div>
+      <div class="hero-side-note" aria-hidden="true">01 — 05 &nbsp; / &nbsp; SCROLL TO EXPLORE</div>
+    </section>
+
+    <section class="content-section landscape-section" id="landscape" aria-labelledby="landscape-title">
+      <div class="container">
+        <div class="section-heading"><div><div class="section-kicker">01 / МАСШТАБ</div><h2 id="landscape-title">Сначала — <em>контекст</em></h2></div><p>Объём данных впечатляет. Но наличие приложения в каталоге ещё не означает, что о нём достаточно отзывов для сравнения.</p></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-label">ВСЕГО ПРИЛОЖЕНИЙ</span><strong id="metricApps">—</strong><span class="stat-detail">В исходной таблице после очистки</span><span class="stat-index">01</span></article>
+          <article class="stat-card"><span class="stat-label">С ОТЗЫВАМИ</span><strong id="metricReviewed">—</strong><span class="stat-detail" id="reviewedShare">— от всех приложений</span><span class="stat-index">02</span></article>
+          <article class="stat-card stat-card-accent"><span class="stat-label">20+ ОТЗЫВОВ</span><strong id="metricEligible">—</strong><span class="stat-detail">Основа сравнения сегментов ниже</span><span class="stat-index">03</span></article>
+        </div>
+        <div class="landscape-grid">
+          <article class="panel distribution-panel">
+            <div class="panel-heading"><div><div class="mini-kicker">ГЛУБИНА ДАННЫХ</div><h3>Сколько отзывов у приложения?</h3></div><span class="panel-symbol" aria-hidden="true">↗</span></div>
+            <div id="reviewDistribution" class="distribution-chart" role="list" aria-label="Распределение приложений по количеству отзывов"></div>
+            <div class="micro-note">Число отзывов — приблизительный показатель внимания, а не количество продаж.</div>
+          </article>
+          <aside class="insight-panel"><span class="insight-sign" aria-hidden="true">✳</span><div class="mini-kicker">НАБЛЮДЕНИЕ / 01</div><h3>Половина каталога почти не оставляет следа.</h3><p>Сравнивать долю положительных отзывов у приложения с одним отзывом и у приложения с сотней отзывов некорректно. Для обзора сегментов используется фильтр по числу отзывов.</p><div class="insight-footer">ФИЛЬТР ПО УМОЛЧАНИЮ <span>≥ 20 ОТЗЫВОВ</span></div></aside>
+        </div>
+        <article class="panel timeline-panel"><div class="panel-heading"><div><div class="mini-kicker">ВРЕМЕННАЯ ШКАЛА</div><h3>Выпуски по годам</h3></div><span class="subtle">2014 — 2025</span></div><div class="timeline-wrap"><div id="releaseChart" class="release-chart" role="list" aria-label="Количество приложений по годам выпуска"></div></div><div class="micro-note">Показаны даты выпуска, присутствующие в наборе. Приложения без даты не входят в график.</div></article>
+      </div>
+    </section>
+
+    <section class="content-section exploration-section" id="explore" aria-labelledby="explore-title">
+      <div class="container">
+        <div class="section-heading"><div><div class="section-kicker">02 / СЕГМЕНТЫ</div><h2 id="explore-title">Исследовать <em>различия</em></h2></div><p>Выберите период и минимальное число отзывов. Сравнение показывает медианную долю положительных отзывов у приложений внутри сегмента.</p></div>
+        <div class="filters" aria-label="Фильтры визуализаций"><div class="filter-group"><label for="periodFilter">ПЕРИОД ВЫПУСКА</label><select id="periodFilter"><option value="all">1997–2025</option><option value="recent">2020–2023</option><option value="new">2024–2025</option></select></div><div class="filter-group"><label for="minimumFilter">МИНИМУМ ОТЗЫВОВ</label><select id="minimumFilter"><option value="20">20 отзывов</option><option value="100">100 отзывов</option></select></div><div class="filter-summary" id="filterSummary" aria-live="polite">—</div></div>
+        <div class="exploration-grid">
+          <article class="panel segment-panel"><div class="panel-heading"><div><div class="mini-kicker">СТРУКТУРА КАТАЛОГА</div><h3>Жанры и категории</h3></div><span class="panel-symbol" aria-hidden="true">◒</span></div>
+            <div class="segment-tools"><div class="tabs" role="tablist" aria-label="Тип сегмента"><button class="tab active" role="tab" aria-selected="true" data-segment="genres" type="button">Жанры</button><button class="tab" role="tab" aria-selected="false" data-segment="categories" type="button">Категории</button></div><div class="sort-controls"><label for="sortFilter">ПОРЯДОК</label><select id="sortFilter"><option value="coverage">По охвату</option><option value="rating">По оценке</option></select></div></div>
+            <div class="chart-labels"><span>СЕГМЕНТ <span class="muted">/ ЧИСЛО ПРИЛОЖЕНИЙ</span></span><span>МЕДИАНА ОЦЕНОК</span></div>
+            <div id="segmentChart" class="segment-chart" role="list" aria-live="polite" aria-label="Сегменты и медианная доля положительных отзывов"></div>
+            <p class="micro-note">Одно приложение может входить в несколько жанров и категорий. Строки нельзя складывать. Показаны 12 наиболее представленных сегментов.</p>
+          </article>
+          <div class="right-stack">
+            <article class="panel price-panel"><div class="panel-heading"><div><div class="mini-kicker">ЦЕНОВЫЕ ГРУППЫ</div><h3>Цена и отзывы</h3></div><span class="panel-symbol" aria-hidden="true">$</span></div><div id="priceChart" class="price-chart" role="list" aria-live="polite" aria-label="Ценовые группы и медианная доля положительных отзывов"></div><p class="micro-note">Только платные приложения с ценой в USD. Показана цена в снимке данных; связь с отзывами не доказывает влияния цены.</p></article>
+            <aside class="caution-panel"><div class="mini-kicker">ВЫВОД / ОГРАНИЧЕНИЕ</div><h3>Платформы сравнить нельзя.</h3><p id="platformCaution">—</p><span class="caution-arrow" aria-hidden="true">↗</span></aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section model-section" id="model" aria-labelledby="model-title">
+      <div class="container"><div class="section-heading"><div><div class="section-kicker">03 / ПРОГНОЗИРОВАНИЕ</div><h2 id="model-title">Модель и <em>честная оценка</em></h2></div><p>Цель модели — предсказать долю положительных отзывов. Данные разделены по году выпуска: приложения 2024–2025 годов использованы только для проверки.</p></div>
+        <div class="model-summary"><div><span class="mini-kicker">ЛУЧШИЙ РЕЗУЛЬТАТ</span><div class="model-feature"><span id="bestModelName">—</span><strong id="bestModelMae">—</strong></div><p>MAE: средняя абсолютная ошибка прогноза по шкале от 0 до 1. Чем меньше, тем лучше.</p></div><div class="model-pill"><span>R² НА ТЕСТЕ</span><strong id="bestModelR2">—</strong><small>Низкое значение: признаков пока недостаточно для точного прогноза.</small></div></div>
+        <div class="model-detail-grid"><article class="panel model-table-panel"><div class="panel-heading"><div><div class="mini-kicker">МЕТРИКИ НА TEST</div><h3>Сравнение моделей</h3></div></div><div class="table-scroll"><table><caption class="sr-only">Результаты моделей по MAE и R² на тестовой выборке</caption><thead><tr><th scope="col">МОДЕЛЬ</th><th scope="col">MAE ↓</th><th scope="col">R² ↑</th></tr></thead><tbody id="modelRows"></tbody></table></div><p class="micro-note">Базовая модель всегда предсказывает среднее значение, полученное на train. Она показывает минимальный ориентир для сравнения.</p></article><aside class="split-panel"><div class="mini-kicker">РАЗДЕЛЕНИЕ ПО ВРЕМЕНИ</div><h3>Обучение раньше.<br>Проверка позже.</h3><div class="split-year"><span>1997–2023</span><strong id="trainCount">—</strong><small>TRAIN / ОБУЧЕНИЕ</small></div><div class="split-line"></div><div class="split-year split-year-test"><span>2024–2025</span><strong id="testCount">—</strong><small>TEST / ПРОВЕРКА</small></div><p id="excludedNote">—</p></aside></div>
+      </div>
+    </section>
+
+    <section class="content-section method-section" id="method" aria-labelledby="method-title"><div class="container"><div class="section-heading"><div><div class="section-kicker">04 / МЕТОД И ГРАНИЦЫ</div><h2 id="method-title">Что здесь <em>можно заключить</em></h2></div><p>Этот проект демонстрирует полный цикл работы с данными: очистку, объединение таблиц, анализ, признаки и проверку модели на более новых выпусках.</p></div><div class="method-grid"><article><span class="method-number">01</span><h3>Метрика</h3><p>Доля положительных отзывов рассчитывается по собранным отзывам к каждому приложению. Это показатель мнения оставивших отзыв пользователей, не оценка всех покупателей.</p></article><article><span class="method-number">02</span><h3>Сравнение</h3><p>Графики описывают наблюдаемые связи. Жанры пересекаются; возраст приложений, скидки и популярность могут влиять на сравнение. Продажи и бюджет в данных отсутствуют.</p></article><article><span class="method-number">03</span><h3>Оценка модели</h3><p>При разбиении по дате выпуска обработка пропусков обучается только на train. Низкий R² ограничивает применение модели для бизнес прогноза.</p></article></div><div class="source-strip"><div><span class="mini-kicker">ОТКРЫТЫЙ ИСТОЧНИК</span><strong>Steam Dataset 2025 · Kaggle</strong><p>Числа на странице рассчитаны из подготовленных таблиц. Исходные данные доступны по ссылке.</p></div><a href="https://www.kaggle.com/datasets/crainbramp/steam-dataset-2025-multi-modal-gaming-analytics" target="_blank" rel="noopener noreferrer" class="button button-outline">Открыть датасет <span aria-hidden="true">↗</span></a></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div><span class="footer-brand">STEAM<span>SIGNALS</span><span class="brand-dot">.</span></span><p>Исследовательский проект Софьи Горюновой · Data Mining</p></div><a id="repoLink" class="footer-repo" href="#method" hidden>Код и ноутбуки на GitHub <span aria-hidden="true">↗</span></a><span class="footer-year">СТРАНИЦА СОЗДАНА ДЛЯ ПОРТФОЛИО</span></div></footer>
+</body>
+</html>
